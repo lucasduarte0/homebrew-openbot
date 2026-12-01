@@ -1,4 +1,4 @@
-"""Update the cask from the latest stable CopilotKit/OpenBot GitHub release."""
+"""Update the cask from the latest stable nightly-labs/openbot GitHub release."""
 
 import json
 import re
@@ -6,7 +6,7 @@ from pathlib import Path
 from urllib.request import urlopen
 
 
-REPOSITORY = "CopilotKit/OpenBot"
+REPOSITORY = "nightly-labs/openbot"
 RELEASES = f"https://github.com/{REPOSITORY}/releases"
 LATEST_RELEASE = f"https://api.github.com/repos/{REPOSITORY}/releases/latest"
 CASK = Path(__file__).resolve().parents[1] / "Casks" / "openbot.rb"
@@ -28,7 +28,7 @@ def update_cask(source, release):
     assets = {asset["name"]: asset for asset in release["assets"]}
     updated = source.replace(current[0], f'  version "{version}"', 1)
     for architecture, suffix in (("arm", "arm64"), ("intel", "x64")):
-        filename = f"OpenBot-mac-{suffix}.dmg"
+        filename = f"OpenBot-{version}-{suffix}.dmg"
         asset = assets.get(filename, {})
         digest = re.fullmatch(r"sha256:([a-f0-9]{64})", asset.get("digest") or "")
         if (

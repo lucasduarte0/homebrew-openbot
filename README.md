@@ -1,6 +1,6 @@
 # OpenBot Homebrew tap
 
-This community-maintained tap installs OpenBot Desktop for Apple Silicon and Intel Macs using CopilotKit's official DMGs from [GitHub Releases](https://github.com/CopilotKit/OpenBot/releases).
+This community-maintained tap installs Nightly Labs' OpenBot Desktop on Apple Silicon and Intel Macs running macOS 13 or newer. Homebrew downloads the official DMGs from [Nightly Labs' GitHub Releases](https://github.com/nightly-labs/openbot/releases).
 
 ## Install
 
@@ -11,6 +11,8 @@ brew install --cask lucasduarte0/openbot/openbot
 ```
 
 The trust command authorizes only this cask on Homebrew versions that require explicit trust for third-party taps.
+
+If you installed CopilotKit's OpenBot from this tap when it pointed to that project, run `brew update` and `brew uninstall --cask lucasduarte0/openbot/openbot` before installing Nightly Labs' OpenBot. Both apps use the name `OpenBot.app`.
 
 ## Updates
 
