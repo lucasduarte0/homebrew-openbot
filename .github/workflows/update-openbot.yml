@@ -1,0 +1,31 @@
+name: Update OpenBot cask
+
+on:
+  schedule:
+    - cron: "23 10 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-openbot-cask
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Check the latest stable OpenBot release
+        run: python3 scripts/update_cask.py
+      - name: Publish the cask update
+        run: |
+          ruby -c Casks/openbot.rb
+          if git diff --quiet -- Casks/openbot.rb; then
+            exit 0
+          fi
+          git add -- Casks/openbot.rb
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'Update OpenBot cask'
+          git push
